@@ -145,4 +145,64 @@ function filterEvents(){const q=document.getElementById('eventSearch').value.toL
 document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.toLowerCase();const match=entities.find(x=>x.name.toLowerCase()===q)||entities.find(x=>x.name.toLowerCase().includes(q));if(match){openEntity(match.id);return}const det=detections.find(x=>(x.title+' '+x.id).toLowerCase().includes(q));if(det){openDetection(det.id);return}go('events');document.getElementById('eventSearch').value=e.target.value;filterEvents()});
 render();
 </script>
+
+<style>
+.business-mode{display:none}.business-mode.active{display:block}.business-mode .bm-hero{background:linear-gradient(120deg,#102b35,#122238 65%,#18243a);border:1px solid #31505b;border-radius:14px;padding:24px;margin-bottom:16px}.business-mode h1{font-size:26px;letter-spacing:-.04em;margin:4px 0 6px}.business-mode p{color:#a9bacb}.bm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.bm-card{background:linear-gradient(145deg,#121f30,#0e1724);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.bm-card h2{font-size:12px;margin:0 0 10px;color:#dce9f5}.bm-number{font-size:29px;letter-spacing:-.05em}.bm-label{font-size:10px;color:var(--muted)}.bm-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #315c4e;background:#142c27;color:#a7e4c4;border-radius:99px;padding:5px 9px;font-size:10px}.bm-status.warn{border-color:#66502d;background:#2b2418;color:#f1d194}.bm-progress{height:8px;border-radius:20px;background:#26364a;overflow:hidden;margin-top:10px}.bm-progress span{display:block;height:100%;background:#65c99b}.bm-action{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #233247}.bm-action:last-child{border-bottom:0}.bm-action .bm-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#34232a;color:#ffb2b8;flex:none}.bm-action.medium .bm-icon{background:#352c1c;color:#f0ce8d}.bm-action h3{font-size:12px;margin:0 0 4px}.bm-action p{font-size:10px;margin:0 0 8px;line-height:1.6}.bm-actions{display:flex;gap:7px;flex-wrap:wrap}.bm-btn{border:1px solid #35506a;background:#17283b;color:#dceaf6;border-radius:7px;padding:7px 10px;font-size:10px}.bm-btn.primary{background:#164047;border-color:#286c70;color:#b9f2eb}.bm-btn:disabled{opacity:.55;cursor:default}.bm-check{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #223147;font-size:11px}.bm-check:last-child{border:0}.bm-check small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.bm-help{background:#101d2c;border:1px solid #293e55;border-radius:10px;padding:14px;margin-top:14px}.bm-help h2{font-size:12px;margin:0 0 5px}.bm-muted{font-size:10px;color:#8ea1b8}.bm-steps{padding-left:18px;color:#b9c8d9;font-size:10px;line-height:1.8}.mode-switch{border:1px solid #36566b;background:#142638;color:#bceee8;border-radius:7px;padding:7px 10px;font-size:10px;white-space:nowrap}.business-mode .bm-two{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.bm-report{font-size:10px;color:#aebfd0;line-height:1.7}
+@media(max-width:800px){.bm-grid{grid-template-columns:1fr 1fr}.business-mode .bm-two{grid-template-columns:1fr}}
+@media(max-width:520px){.bm-grid{grid-template-columns:1fr}.business-mode .bm-hero{padding:17px}.business-mode h1{font-size:22px}.mode-switch{padding:6px 7px}}
+</style>
+<script>
+(function(){
+ const content=document.querySelector('.content');
+ const business=document.createElement('section');
+ business.className='business-mode';
+ business.id='businessMode';
+ business.innerHTML=`
+ <div class="page-head"><div><div class="eyebrow">Business workspace / simple security</div><h1>Your security at a glance</h1><p>Understand what is happening and what needs your attention. No security jargon required.</p></div><span class="bm-status warn">● Demo information</span></div>
+ <div class="bm-hero"><div class="eyebrow">YOUR BUSINESS SECURITY</div><h1>Know what needs attention.</h1><p>Fingerprint helps you understand unusual activity on your business computers and guides you through sensible next steps.</p><div class="bm-status warn">Illustrative security status · sample data only</div></div>
+ <div class="bm-grid">
+  <div class="bm-card"><div class="bm-label">SECURITY HEALTH · SAMPLE</div><div class="bm-number">82<span style="font-size:13px;color:#8ea1b8"> / 100</span></div><div class="bm-label">Example score, not a live assessment</div><div class="bm-progress"><span style="width:82%"></span></div></div>
+  <div class="bm-card"><div class="bm-label">COMPUTERS IN THIS DEMO</div><div class="bm-number">10</div><div class="bm-label">Example fleet · reporting status not live</div></div>
+  <div class="bm-card"><div class="bm-label">ITEMS NEEDING REVIEW</div><div class="bm-number" id="bmOpenCount">2</div><div class="bm-label">Illustrative actions from sample detections</div></div>
+ </div>
+ <div class="bm-two">
+  <div class="bm-card"><h2>What needs your attention</h2>
+   <div class="bm-action"><div class="bm-icon">!</div><div><h3>Unusual sign-in activity</h3><p>Several unsuccessful sign-in attempts were followed by a successful sign-in to the same account. This could be a sign that someone guessed or obtained a password.</p><div class="bm-actions"><button class="bm-btn primary" data-bm="explain-login">Understand this alert</button><button class="bm-btn" data-bm="technical">View technical evidence</button></div></div></div>
+   <div class="bm-action medium"><div class="bm-icon">↗</div><div><h3>A computer may have sent an unusual amount of data</h3><p>A file-transfer program and a large outgoing network transfer appeared close together. This needs checking; it does not by itself prove data was stolen.</p><div class="bm-actions"><button class="bm-btn primary" data-bm="explain-transfer">What should I do?</button></div></div></div>
+   <div class="bm-action medium"><div class="bm-icon">＋</div><div><h3>An account received administrator access</h3><p>A service account was added to a powerful administrator group. Confirm that this change was expected.</p><div class="bm-actions"><button class="bm-btn" data-bm="explain-admin">Review this change</button></div></div></div>
+  </div>
+  <div class="bm-card"><h2>Your next steps</h2><p class="bm-muted">A short checklist for the person responsible for your computers.</p>
+   <div class="bm-check"><div><b>Confirm the unusual sign-in</b><small>Ask the account owner if they recognise the activity.</small></div><span class="pill">First</span></div>
+   <div class="bm-check"><div><b>Check the administrator change</b><small>Ask your IT support person whether it was approved.</small></div><span class="pill">Next</span></div>
+   <div class="bm-check"><div><b>Check that computers are reporting</b><small>Confirm the monitoring agent is connected and sending recent data.</small></div><span class="pill">Routine</span></div>
+   <div class="bm-help"><h2>Need a hand understanding something?</h2><p class="bm-muted">Fingerprint Guide explains alerts in everyday language. In this preview, explanations are pre-written examples and are not connected to an AI service.</p><button class="bm-btn primary" data-bm="guide">Ask Fingerprint Guide</button></div>
+  </div>
+ </div>
+ <div class="bm-grid">
+  <div class="bm-card"><h2>What is working well</h2><div class="bm-status">● Monitoring concept available</div><p class="bm-muted">The prototype demonstrates device, event and detection views. Real collection has not been connected.</p></div>
+  <div class="bm-card"><h2>What this score means</h2><p class="bm-muted">A real score must be calculated from verified device coverage, reporting freshness, unresolved risks and configuration checks. This sample score is decorative and must never be treated as a security guarantee.</p></div>
+  <div class="bm-card"><h2>Want the technical detail?</h2><p class="bm-muted">IT administrators and security analysts can switch to the full investigation workspace at any time.</p><button class="bm-btn" data-bm="technical">Open Analyst view</button></div>
+ </div>
+ <div class="bm-card"><h2>Weekly security summary</h2><p class="bm-report">In a live Fingerprint account, this area will summarise the computers monitored, new and recurring alerts, resolved issues, outstanding risks and recommended improvements. No real report is available in this synthetic preview.</p></div>
+ <div class="footer">FINGERPRINT · BUSINESS VIEW · SAMPLE DATA ONLY · No live telemetry, real customer records, AI service, or automated response.</div>
+ <div id="bmDialog" class="bm-help" style="display:none" role="dialog" aria-live="polite"><div style="display:flex;justify-content:space-between;gap:12px"><h2 id="bmDialogTitle">Fingerprint Guide</h2><button class="bm-btn" data-bm="close">Close</button></div><div id="bmDialogBody" class="bm-report"></div></div>
+ `;
+ content.appendChild(business);
+ const top=document.querySelector('.top-actions');
+ const switcher=document.createElement('button');switcher.className='mode-switch';switcher.id='modeSwitch';switcher.textContent='Switch to Business view';top.prepend(switcher);
+ const original=[...content.children].filter(x=>x!==business);
+ let businessView=false;
+ function setMode(on){businessView=on;original.forEach(x=>x.style.display=on?'none':'');business.classList.toggle('active',on);document.querySelector('.sidebar').style.display=on?'none':'';document.querySelector('.topbar').style.marginLeft=on?'0':'';switcher.textContent=on?'Switch to Analyst view':'Switch to Business view';document.querySelector('.crumb').innerHTML='Workspace / <b>'+(on?'Business view':'Analyst view')+'</b>';window.scrollTo(0,0)}
+ switcher.addEventListener('click',()=>setMode(!businessView));
+ const dialog=document.getElementById('bmDialog'),title=document.getElementById('bmDialogTitle'),body=document.getElementById('bmDialogBody');
+ const explanations={
+ 'explain-login':['Unusual sign-in activity','Fingerprint saw several failed sign-in attempts followed by a successful sign-in for the same account. This pattern can happen when someone is guessing a password, but it can also have a legitimate explanation.\n\nWhat to do:\n1. Contact the account owner using a trusted method.\n2. Ask whether they recognise the sign-in and location.\n3. If they do not recognise it, contact your IT support provider immediately.\n4. Ask IT to review the account, reset credentials if compromise is suspected, and check for other unusual activity.\n\nDo not reply to unexpected messages asking for passwords or verification codes.'],
+ 'explain-transfer':['Unusual outgoing data transfer','A program commonly used to move files was followed by a large outgoing network transfer. This is worth checking, but the evidence shown here does not prove that data was stolen.\n\nWhat to do:\n1. Do not delete files or shut down the computer unless your IT responder advises it.\n2. Contact your IT support provider.\n3. Ask them to confirm which files were transferred, where they went, and whether the activity was authorised.\n4. Preserve relevant logs for investigation.'],
+ 'explain-admin':['Administrator access change','An account was added to a group with powerful administrator permissions. These permissions can allow broad changes to business systems.\n\nWhat to do:\n1. Ask your IT administrator who approved the change.\n2. Confirm the account owner and business reason.\n3. If the change is not authorised, ask IT to investigate and remove access safely.'],
+ 'guide':['Fingerprint Guide','Welcome. I can explain security terms and help you understand what an alert means. This preview uses pre-written examples, not a live AI assistant.\n\nTry these topics in the real product: What is a failed login? Why is administrator access sensitive? What should I do if a computer stops reporting? How do I know an alert is resolved?']
+ };
+ business.addEventListener('click',e=>{const btn=e.target.closest('[data-bm]');if(!btn)return;const action=btn.dataset.bm;if(action==='technical'){setMode(false);if(typeof openDetection==='function')openDetection('FP-DET-1042');return}if(action==='close'){dialog.style.display='none';return}const item=explanations[action];if(!item)return;title.textContent=item[0];body.innerHTML='<p>'+item[1].replace(/\n/g,'<br>')+'</p>';dialog.style.display='block';dialog.scrollIntoView({behavior:'smooth',block:'nearest'})});
+})();
+</script>
+
 </body></html>
